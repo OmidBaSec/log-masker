@@ -78,7 +78,7 @@ CONFIG_FILE = paths.data_file("app_config.json")
 DEFAULT_CONFIG = {
     "provider": "anthropic",
     "provider_models": {
-        "anthropic": "claude-opus-5",
+        "anthropic": "claude-opus-5-6",
         "openai": "gpt-6-astra",
         "google": "gemini-3.8-flash",
         "azure": "",

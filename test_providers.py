@@ -100,6 +100,22 @@ def test_error_paths():
         check("cloud provider without key is still refused", True)
 
 
+def test_claude_refusal():
+    def fake_post(url, headers=None, data=None, timeout=None):
+        return FakeResp({"content": [], "stop_reason": "refusal"})
+
+    real_post = providers.requests.post
+    providers.requests.post = fake_post
+    try:
+        providers.call("anthropic", "test-key", "claude-opus-5-6", "s", "hi", {})
+        check("a declined Claude request is an error, not an empty answer", False)
+    except providers.ProviderError as e:
+        check("a declined Claude request is an error, not an empty answer",
+              "declined" in str(e))
+    finally:
+        providers.requests.post = real_post
+
+
 def test_list_models():
     def fake_get(url, headers=None, timeout=None):
         assert url.endswith("/api/tags")
@@ -121,5 +137,6 @@ if __name__ == "__main__":
     test_ollama_call()
     test_ollama_custom_endpoint()
     test_error_paths()
+    test_claude_refusal()
     test_list_models()
     print("\nAll provider tests passed.")

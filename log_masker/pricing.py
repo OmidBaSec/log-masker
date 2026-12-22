@@ -32,6 +32,7 @@ CHARS_PER_TOKEN = 4
 # specific families (mini/nano/lite) before their broader siblings.
 DEFAULT_RATES: Tuple[Tuple[str, float, float], ...] = (
     # Anthropic
+    (r"^claude-opus-5-[56]",       4.00, 20.00),
     (r"^claude.*opus",            15.00, 75.00),
     (r"^claude.*sonnet",           3.00, 15.00),
     (r"^claude.*haiku",            1.00,  5.00),

@@ -39,9 +39,9 @@ OLLAMA_DEFAULT_ENDPOINT = "http://127.0.0.1:11434"
 PROVIDERS: Dict[str, dict] = {
     "anthropic": {
         "label": "Claude (Anthropic)",
-        "models": ["claude-opus-5", "claude-sonnet-5", "claude-fable-5-1",
+        "models": ["claude-opus-5-6", "claude-sonnet-5", "claude-fable-5-1",
                    "claude-haiku-4-5-20251001"],
-        "default_model": "claude-opus-5",
+        "default_model": "claude-opus-5-6",
         "key_label": "Anthropic API key",
         "key_url": "https://console.anthropic.com/settings/keys",
         "billing_url": "https://console.anthropic.com/settings/billing",
@@ -290,6 +290,10 @@ def _call_anthropic(api_key, model, system, messages, cfg) -> str:
         {"model": model, "max_tokens": MAX_TOKENS, "system": system,
          "messages": messages},
     )
+    if data.get("stop_reason") == "refusal":
+        # A 200 with little or no text: say so instead of showing an empty answer.
+        raise ProviderError("Claude declined this request (its safety checks "
+                            "stopped the answer). Try another model.")
     u = data.get("usage") or {}
     return ("".join(b.get("text", "") for b in data.get("content", [])
                     if b.get("type") == "text").strip(),

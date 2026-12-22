@@ -225,6 +225,11 @@ versions follow [Semantic Versioning][semver].
   are long and high-entropy and appear in every PowerShell paste.
 
 ### Changed
+- **Claude Opus 5.6 is the default Claude model** (was Opus 5), priced at its own
+  $4 / $20 per million tokens. Anthropic keeps its requests for 30 days; an
+  organization with zero data retention should pick Claude Opus 5.5 instead. A
+  model already saved in Setup stays as it is.
+- A request Claude declines now says so instead of showing an empty answer.
 - **`Windows XML & Sysmon` is now `Windows Event Log (XML)`**, and holds only
   the Security-channel fields it is named for. Sysmon's own XML fields moved
   to the Sysmon group: `User` and `ParentUser` were in both groups, and

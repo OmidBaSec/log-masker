@@ -35,6 +35,8 @@ class FakeResp:
 def test_rates():
     opus = pricing.rate_for("anthropic", "claude-opus-5")
     check("model families match a seeded rate", opus and opus["source"] == "default")
+    new = pricing.rate_for("anthropic", "claude-opus-5-6")
+    check("Claude Opus 5.6 has its own rate", (new["in"], new["out"]) == (4.0, 20.0))
     mini = pricing.rate_for("openai", "gpt-5.4-mini")
     full = pricing.rate_for("openai", "gpt-5.5")
     check("the more specific family wins", mini["in"] < full["in"])
